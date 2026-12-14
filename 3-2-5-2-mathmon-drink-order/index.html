@@ -1398,7 +1398,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:has(.choices-panel > :nth-child(4)) {
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:not(.is-complete):has(.choices-panel > :nth-child(4)) {
       grid-template-rows: minmax(0, 1fr) 82px 174px;
     }
 
@@ -1473,7 +1473,7 @@
         font-size: 1rem;
       }
 
-      .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:has(.choices-panel > :nth-child(4)) {
+      .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:not(.is-complete):has(.choices-panel > :nth-child(4)) {
         grid-template-rows: minmax(0, 1fr) 66px 130px;
       }
 
@@ -1577,6 +1577,106 @@
         min-width: 166px;
         width: 166px;
         padding-inline: 14px;
+      }
+    }
+
+    /* The 16:10 stage can be short even when the viewport is tall. Size
+       rows from the stage width and reserve both lines of the calculation. */
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .estimate-summary .estimate-arrow { font-size: 1.1rem; }
+
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-card:has(.measure-compare-board, .vertical-calculation-board) {
+      padding: 5px 10px 7px;
+      gap: 4px;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-card:has(.measure-compare-board, .vertical-calculation-board) .big-problem {
+      font-size: clamp(1.15rem, 2.65vw, 2.25rem);
+      min-height: 0;
+      padding: 0;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .measure-compare-board {
+      min-height: 0;
+      padding: 6px;
+      gap: 6px;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .measure-value-card {
+      min-height: 0;
+      height: 100%;
+      gap: 5px;
+      padding: 4px;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .measure-comparison {
+      min-height: 0;
+      padding: 5px 10px;
+      font-size: clamp(.95rem, 1.75vw, 1.3rem);
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid.is-complete:has(.measure-compare-board) .complete-panel {
+      padding: 6px 12px;
+      gap: 10px;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid.is-complete:has(.measure-compare-board) .complete-text {
+      min-height: 0;
+      font-size: clamp(1rem, 2.15vw, 1.65rem);
+      line-height: 1.25;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid.is-complete:has(.vertical-calculation-board) .complete-panel {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 6px 12px;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid.is-complete:has(.vertical-calculation-board) .complete-text {
+      grid-column: 1;
+      justify-self: center;
+      min-width: 0;
+      padding: 8px;
+      font-size: clamp(1.15rem, 2.4vw, 2rem);
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid.is-complete:has(.vertical-calculation-board) .complete-panel .primary-button {
+      grid-column: 2;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .vertical-calculation-board {
+      min-height: 0;
+      padding: 4px 8px;
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .vertical-calculation-board .measurement-place-table {
+      height: 100%;
+      max-height: 260px;
+      grid-template-rows: .7fr 1fr 1fr 1.1fr;
+      gap: 2px;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .vertical-calculation-board .measurement-place-row {
+      min-height: 0;
+      line-height: 1;
+      text-align: center;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .vertical-calculation-board .measurement-place-row:not(.is-header) [data-place] {
+      min-height: 0;
+      height: 90%;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .vertical-calculation-board .measurement-place-row.is-result {
+      padding-top: 2px;
+      border-top-width: 2px;
+    }
+    .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .vertical-calculation-board .measurement-operator { font-size: 1.1em; }
+
+    @media (max-width: 1050px), (max-height: 650px) {
+      .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:not(.is-complete):has(.vertical-calculation-board):has(.choices-panel > :nth-child(4)) {
+        grid-template-rows: minmax(0, 1fr) 60px 120px;
+        gap: 6px;
+      }
+      .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:has(.vertical-calculation-board) .step-board {
+        padding: 2px 8px;
+        min-height: 0;
+        gap: 0 6px;
+      }
+      .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:has(.vertical-calculation-board) .choices-panel:has(> :nth-child(4)) {
+        padding: 5px 8px;
+        min-height: 0;
+        gap: 6px;
+      }
+      .game.has-measurement-progress:has(#mathmonRuntimeBuildMeta[data-lesson-id="3-2-5-2"]) .problem-grid:has(.vertical-calculation-board) .choices-panel:has(> :nth-child(4)) .choice-button {
+        min-height: 44px;
+        padding: 4px 8px;
       }
     }
 
@@ -5537,17 +5637,17 @@
             : formatMl(left.ml + 1000);
           const exchangeInstruction = isAdd
             ? LESSON_CONFIG.id === "3-2-5-2"
-              ? "mL를 먼저 더해요."
+              ? "mL끼리 더한 값을 L와 mL로 나타내요."
               : `mL를 먼저 더해 1000mL가 생기는지 살펴봐요. ${formatMl(left.ml)} + ${formatMl(right.ml)} = ${formatMl(milliliterTotal)}예요. 1000mL는 1L로 바꾸고, 남은 ${formatMl(remainingMilliliters)}는 mL 자리에 적어요.`
             : LESSON_CONFIG.id === "3-2-5-2"
-              ? "1L를 1000mL로 바꾸어 mL를 계산해요."
+              ? "1L를 받아내리면 위의 mL는 얼마가 될까요?"
               : "1L를 1000mL로 바꿔요.";
           const exchangeCorrectText = isAdd
             ? LESSON_CONFIG.id === "3-2-5-2"
               ? `${formatMl(milliliterTotal)}를 ${converted}로 바꿨어요.`
               : `${formatMl(milliliterTotal)} = ${converted}예요. ${carryLiters}L를 L 자리에 받아올림하고, ${remainingMilliliters}mL를 mL 자리에 적어요.`
             : LESSON_CONFIG.id === "3-2-5-2"
-              ? `1L를 1000mL로 바꾸면 ${converted}예요.`
+              ? `1000mL와 ${formatMl(left.ml)}를 합하면 ${converted}예요.`
               : `${converted}로 바꾸었어요.`;
           steps.push(makeStep({
             id: isAdd ? "exchange-up" : "exchange-down",
@@ -5555,13 +5655,13 @@
             instruction: exchangeInstruction,
             answer: converted,
             distractors: isAdd
-              ? [formatMl(left.ml + right.ml), formatCapacity(left.ml + right.ml + 1000), formatCapacity(Math.abs(left.ml - right.ml))]
-              : [formatCapacity(left.ml + 1000), formatMl(left.ml), formatMl(left.ml + 2000)],
+              ? [formatCapacity(milliliterTotal + 100), formatCapacity(milliliterTotal + 1000), formatCapacity(Math.abs(left.ml - right.ml) || 100)]
+              : [formatMl(left.ml + 100), formatMl(left.ml), formatMl(left.ml + 2000)],
             correctText: exchangeCorrectText,
             rng,
             feedbackFor: () => isAdd
-              ? LESSON_CONFIG.id === "3-2-5-2" ? "mL를 더한 값을 1L 몇 mL로 바꿔요." : "mL가 1000mL가 되면 1L로 바꾸어 L 자리에 받아올림해요."
-              : LESSON_CONFIG.id === "3-2-5-2" ? "1L를 1000mL로 바꾼 뒤 mL를 계산해요." : "위의 1L를 1000mL로 풀어 보세요.",
+              ? LESSON_CONFIG.id === "3-2-5-2" ? "1000mL가 될 때마다 1L로 바꾸어 봐요." : "mL가 1000mL가 되면 1L로 바꾸어 L 자리에 받아올림해요."
+              : LESSON_CONFIG.id === "3-2-5-2" ? "위의 mL에 1000mL를 더해 봐요." : "위의 1L를 1000mL로 풀어 보세요.",
             advance: { mode: "auto", delayMs: 1800 },
           }));
         }
